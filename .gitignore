@@ -1,0 +1,22 @@
+# Disk images, VM artifacts and installation media
+*.iso
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.vbox
+*.vbox-prev
+*.sav
+VirtualBox VMs/
+
+# SSH key, generated guest passwords, known_hosts
+.secrets/
+
+# Runtime logs (may contain local paths)
+logs/
+*.log
+
+# Editor and OS noise
+.vscode/
+Thumbs.db
+desktop.ini
