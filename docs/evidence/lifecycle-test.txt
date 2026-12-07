@@ -1,0 +1,149 @@
+﻿Generated 2026-12-07 14:53 on VirtualBox 7.2.22 / Windows PowerShell 5.1
+=== 1. Input validation ===
+
+>>> localfleet.ps1 create -Name Bad_Name -NoInstall
+[PASS] invalid name rejected
+
+>>> localfleet.ps1 create -Name lf-test-01 -Cpus 16 -NoInstall
+[PASS] too many CPUs rejected
+
+>>> localfleet.ps1 create -Name lf-test-01 -MemoryMB 65536 -NoInstall
+[PASS] too much RAM rejected
+
+>>> localfleet.ps1 create -Name lf-test-01 -DiskGB 500 -NoInstall
+[PASS] oversized disk rejected
+
+>>> localfleet.ps1 create -Name lf-test-01 -IsoPath C:\ISO\missing.iso -NoInstall
+[PASS] missing ISO rejected
+[PASS] no VM left behind by rejected inputs
+=== 2. Failure during provisioning is rolled back ===
+
+>>> localfleet.ps1 create -Name lf-test-01 -Cpus 1 -MemoryMB 1024 -DiskGB 10 -IsoPath %USERPROFILE%\AppData\Local\Temp\localfleet-not-an-image.iso -NoInstall
+[PASS] create with a corrupt ISO fails
+[PASS] half-built VM was rolled back (not registered)
+=== 3. Provisioning ===
+
+>>> localfleet.ps1 create -Name lf-test-01 -Cpus 1 -MemoryMB 1024 -DiskGB 10 -IsoPath C:\Program Files\Oracle\VirtualBox\VBoxGuestAdditions.iso -NoInstall
+[PASS] create succeeds
+[PASS] CPU = 1
+[PASS] RAM = 1024 MB
+[PASS] NIC1 = NAT
+[PASS] SSH forward on 127.0.0.1
+[PASS] disk attached (SATA 0)
+[PASS] ISO attached (SATA 1)
+[PASS] boot order dvd, disk
+[PASS] in group /LocalFleet
+[PASS] ownership marker set
+[PASS] state marker = ready
+=== 4. Duplicate detection / repeated execution ===
+
+>>> localfleet.ps1 create -Name lf-test-01 -Cpus 1 -MemoryMB 1024 -DiskGB 10 -IsoPath C:\Program Files\Oracle\VirtualBox\VBoxGuestAdditions.iso -NoInstall
+[PASS] repeated create succeeds (no-op)
+
+>>> localfleet.ps1 create -Name lf-test-01 -Cpus 2 -MemoryMB 2048 -DiskGB 10 -IsoPath C:\Program Files\Oracle\VirtualBox\VBoxGuestAdditions.iso -NoInstall
+[PASS] repeated create with other values is a no-op
+[PASS] same VM (UUID unchanged), settings unchanged
+
+>>> localfleet.ps1 status
+[PASS] status succeeds
+=== 5. Foreign VM protection ===
+[PASS] foreign VM registered (test fixture)
+
+>>> localfleet.ps1 destroy -Name foreign-test-01 -Force
+[PASS] destroy refuses foreign VM
+
+>>> localfleet.ps1 start -Name foreign-test-01
+[PASS] start refuses foreign VM
+
+>>> localfleet.ps1 stop -Name foreign-test-01
+[PASS] stop refuses foreign VM
+
+>>> localfleet.ps1 create -Name foreign-test-01 -Cpus 1 -MemoryMB 1024 -DiskGB 10 -IsoPath C:\Program Files\Oracle\VirtualBox\VBoxGuestAdditions.iso -NoInstall
+[PASS] create refuses foreign name
+[PASS] foreign VM still exists
+
+>>> localfleet.ps1 destroy -Name ghost-vm-01 -Force
+[PASS] destroy of a missing VM fails
+=== 6. Incomplete VM handling ===
+
+>>> localfleet.ps1 start -Name lf-test-01
+[PASS] start refuses incomplete VM
+
+>>> localfleet.ps1 create -Name lf-test-01 -Cpus 1 -MemoryMB 1024 -DiskGB 10 -IsoPath C:\Program Files\Oracle\VirtualBox\VBoxGuestAdditions.iso -NoInstall
+[PASS] create refuses incomplete VM
+
+>>> localfleet.ps1 status -Name lf-test-01
+[PASS] status reports it
+=== 7. Start / stop ===
+Host has only 682 MB available: verifying the boot is refused.
+
+>>> localfleet.ps1 start -Name lf-test-01
+[PASS] start refused for lack of RAM
+
+>>> localfleet.ps1 stop -Name lf-test-01
+[PASS] stop of a stopped VM is a no-op
+=== 8. Destroy and recreate ===
+
+>>> localfleet.ps1 destroy -Name lf-test-01 -Force
+[PASS] destroy -Force succeeds
+[PASS] VM unregistered
+[PASS] VM folder and disk removed
+[PASS] ISO file kept
+
+>>> localfleet.ps1 create -Name lf-test-01 -Cpus 1 -MemoryMB 1024 -DiskGB 10 -IsoPath C:\Program Files\Oracle\VirtualBox\VBoxGuestAdditions.iso -NoInstall
+[PASS] recreate succeeds
+[PASS] recreated VM registered
+
+>>> localfleet.ps1 destroy -Name lf-test-01 -Force
+[PASS] cleanup destroy succeeds
+
+=== Summary: 42 passed, 0 failed ===
+
+Result Check                                         
+------ -----                                         
+PASS   invalid name rejected                         
+PASS   too many CPUs rejected                        
+PASS   too much RAM rejected                         
+PASS   oversized disk rejected                       
+PASS   missing ISO rejected                          
+PASS   no VM left behind by rejected inputs          
+PASS   create with a corrupt ISO fails               
+PASS   half-built VM was rolled back (not registered)
+PASS   create succeeds                               
+PASS   CPU = 1                                       
+PASS   RAM = 1024 MB                                 
+PASS   NIC1 = NAT                                    
+PASS   SSH forward on 127.0.0.1                      
+PASS   disk attached (SATA 0)                        
+PASS   ISO attached (SATA 1)                         
+PASS   boot order dvd, disk                          
+PASS   in group /LocalFleet                          
+PASS   ownership marker set                          
+PASS   state marker = ready                          
+PASS   repeated create succeeds (no-op)              
+PASS   repeated create with other values is a no-op  
+PASS   same VM (UUID unchanged), settings unchanged  
+PASS   status succeeds                               
+PASS   foreign VM registered (test fixture)          
+PASS   destroy refuses foreign VM                    
+PASS   start refuses foreign VM                      
+PASS   stop refuses foreign VM                       
+PASS   create refuses foreign name                   
+PASS   foreign VM still exists                       
+PASS   destroy of a missing VM fails                 
+PASS   start refuses incomplete VM                   
+PASS   create refuses incomplete VM                  
+PASS   status reports it                             
+PASS   start refused for lack of RAM                 
+PASS   stop of a stopped VM is a no-op               
+PASS   destroy -Force succeeds                       
+PASS   VM unregistered                               
+PASS   VM folder and disk removed                    
+PASS   ISO file kept                                 
+PASS   recreate succeeds                             
+PASS   recreated VM registered                       
+PASS   cleanup destroy succeeds                      
+
+
+
+

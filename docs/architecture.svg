@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">LocalFleet architecture</text>
+
+  <!-- Host boundary -->
+  <rect x="20" y="50" width="860" height="490" rx="10" fill="#f6f8fa" stroke="#888" stroke-dasharray="6 4"/>
+  <text x="36" y="74" font-weight="bold" fill="#555">Windows 10 host (PowerShell 5.1, VirtualBox 7.2 on Hyper-V / WHP)</text>
+
+  <!-- Operator -->
+  <rect x="50" y="100" width="170" height="60" rx="8" fill="#fff" stroke="#333"/>
+  <text x="135" y="126" text-anchor="middle" font-weight="bold">Operator</text>
+  <text x="135" y="146" text-anchor="middle" font-size="12">PowerShell terminal</text>
+
+  <!-- CLI -->
+  <rect x="280" y="100" width="220" height="60" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
+  <text x="390" y="126" text-anchor="middle" font-weight="bold">localfleet.ps1</text>
+  <text x="390" y="146" text-anchor="middle" font-size="12">create | start | stop | status | destroy | ssh</text>
+
+  <!-- Config -->
+  <rect x="560" y="100" width="290" height="60" rx="8" fill="#fff" stroke="#777"/>
+  <text x="705" y="126" text-anchor="middle" font-weight="bold">config/default.psd1</text>
+  <text x="705" y="146" text-anchor="middle" font-size="12">name, CPU, RAM, disk, ISO (CLI overrides)</text>
+
+  <!-- Module -->
+  <rect x="280" y="200" width="220" height="130" rx="8" fill="#e8f0fe" stroke="#1a73e8"/>
+  <text x="390" y="224" text-anchor="middle" font-weight="bold">src/LocalFleet.psm1</text>
+  <text x="300" y="248" font-size="12">• input validation</text>
+  <text x="300" y="266" font-size="12">• duplicate detection / idempotence</text>
+  <text x="300" y="284" font-size="12">• ownership check (extradata)</text>
+  <text x="300" y="302" font-size="12">• rollback of partial provisioning</text>
+  <text x="300" y="320" font-size="12">• RAM check before boot, logging</text>
+
+  <!-- Side stores -->
+  <rect x="560" y="200" width="135" height="55" rx="8" fill="#fff" stroke="#777"/>
+  <text x="627" y="223" text-anchor="middle" font-weight="bold">logs/</text>
+  <text x="627" y="242" text-anchor="middle" font-size="12">execution log</text>
+  <rect x="715" y="200" width="135" height="55" rx="8" fill="#fff" stroke="#777"/>
+  <text x="782" y="223" text-anchor="middle" font-weight="bold">.secrets/</text>
+  <text x="782" y="242" text-anchor="middle" font-size="12">SSH key (git-ignored)</text>
+  <rect x="560" y="275" width="290" height="55" rx="8" fill="#fff" stroke="#777"/>
+  <text x="705" y="298" text-anchor="middle" font-weight="bold">C:\ISO\ubuntu-24.04.5-live-server-amd64.iso</text>
+  <text x="705" y="317" text-anchor="middle" font-size="12">SHA256 verified installation media</text>
+
+  <!-- VBoxManage -->
+  <rect x="280" y="370" width="220" height="50" rx="8" fill="#fef7e0" stroke="#f9ab00"/>
+  <text x="390" y="392" text-anchor="middle" font-weight="bold">VBoxManage</text>
+  <text x="390" y="410" text-anchor="middle" font-size="12">createvm, modifyvm, unattended, ...</text>
+
+  <!-- VM -->
+  <rect x="560" y="360" width="290" height="160" rx="8" fill="#e6f4ea" stroke="#188038"/>
+  <text x="705" y="384" text-anchor="middle" font-weight="bold">VM lf-web-01 (group /LocalFleet)</text>
+  <text x="578" y="408" font-size="12">Ubuntu Server 24.04 LTS (autoinstall)</text>
+  <text x="578" y="428" font-size="12">vCPU + RAM (validated limits)</text>
+  <text x="578" y="448" font-size="12">SATA: VDI disk (port 0), DVD/ISO (port 1)</text>
+  <text x="578" y="468" font-size="12">NIC1: NAT 10.0.2.15 → internet</text>
+  <text x="578" y="488" font-size="12">Port forward 127.0.0.1:2222 → guest :22</text>
+  <text x="578" y="508" font-size="12">extradata LocalFleet/Managed = true</text>
+
+  <!-- Arrows -->
+  <line x1="220" y1="130" x2="278" y2="130" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="558" y1="130" x2="502" y2="130" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="390" y1="160" x2="390" y2="198" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="500" y1="227" x2="558" y2="227" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="390" y1="330" x2="390" y2="368" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="500" y1="395" x2="558" y2="425" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="705" y1="330" x2="705" y2="358" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M135,160 L135,480 L558,480" fill="none" stroke="#188038" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="145" y="470" font-size="12" fill="#188038">ssh -p 2222 fleet@127.0.0.1 (key only)</text>
+</svg>

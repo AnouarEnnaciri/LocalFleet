@@ -1,0 +1,59 @@
+﻿>>> .\localfleet.ps1 create -Name lf-web-01 -Cpus 2 -MemoryMB 1536 -DiskGB 20 -IsoPath <iso> -NoInstall
+2026-12-07 14:53:53 [INFO] Creating VM 'lf-web-01': 2 CPU, 1536 MB RAM, 20 GB disk, ISO 'C:\Program 
+Files\Oracle\VirtualBox\VBoxGuestAdditions.iso'.
+2026-12-07 14:53:53 [INFO] VBoxManage createvm --name lf-web-01 --ostype Ubuntu24_LTS_64 --groups /LocalFleet 
+--register
+2026-12-07 14:53:54 [INFO] VBoxManage setextradata lf-web-01 LocalFleet/Managed true
+2026-12-07 14:53:54 [INFO] VBoxManage setextradata lf-web-01 LocalFleet/State provisioning
+2026-12-07 14:53:54 [INFO] VBoxManage modifyvm lf-web-01 --cpus 2 --memory 1536 --vram 16 --graphicscontroller vmsvga 
+--ioapic on --rtc-use-utc on --audio-enabled off --nic1 nat --nat-pf1 ssh,tcp,127.0.0.1,2222,,22 --boot1 dvd --boot2 
+disk --boot3 none --boot4 none
+2026-12-07 14:53:54 [INFO] VBoxManage setextradata lf-web-01 LocalFleet/SshPort 2222
+2026-12-07 14:53:55 [INFO] VBoxManage storagectl lf-web-01 --name SATA --add sata --controller IntelAhci --portcount 2 
+--bootable on
+2026-12-07 14:53:55 [INFO] VBoxManage createmedium disk --filename %USERPROFILE%\VirtualBox 
+VMs\LocalFleet\lf-web-01\lf-web-01.vdi --size 20480 --format VDI
+2026-12-07 14:53:55 [INFO] VBoxManage storageattach lf-web-01 --storagectl SATA --port 0 --device 0 --type hdd 
+--medium %USERPROFILE%\VirtualBox VMs\LocalFleet\lf-web-01\lf-web-01.vdi
+2026-12-07 14:53:55 [INFO] VBoxManage storageattach lf-web-01 --storagectl SATA --port 1 --device 0 --type dvddrive 
+--medium C:\Program Files\Oracle\VirtualBox\VBoxGuestAdditions.iso
+2026-12-07 14:53:55 [INFO] VBoxManage setextradata lf-web-01 LocalFleet/Installed false
+2026-12-07 14:53:55 [INFO] VBoxManage setextradata lf-web-01 LocalFleet/State ready
+2026-12-07 14:53:55 [INFO] VM 'lf-web-01' created. The ISO is attached for a manual installation.
+
+>>> .\localfleet.ps1 create -Name lf-web-01 ... (repeat)
+2026-12-07 14:53:56 [INFO] VM 'lf-web-01' already exists and is ready. Nothing to do.
+
+>>> .\localfleet.ps1 status
+
+Name      Power    State Ubuntu        Cpus MemoryMB DiskGB Network SshPort
+----      -----    ----- ------        ---- -------- ------ ------- -------
+lf-web-01 poweroff ready not installed    2     1536     20 nat     2222   
+
+
+
+
+>>> .\localfleet.ps1 start -Name lf-web-01
+2026-12-07 14:53:58 [INFO] Host RAM available: 829 MB, VM needs 1536 MB.
+2026-12-07 14:53:58 [ERROR] start failed: Not enough free RAM to boot: 829 MB available, 1536 MB needed. Close some 
+applications and retry.
+
+>>> VBoxManage showvminfo lf-web-01 --machinereadable (selected keys)
+name="lf-web-01"
+groups="/LocalFleet"
+ostype="Ubuntu 24.04 LTS (Noble Numbat) (64-bit)"
+memory=1536
+cpus=2
+boot1="dvd"
+boot2="disk"
+VMState="poweroff"
+"SATA-0-0"="%USERPROFILE%\\VirtualBox VMs\\LocalFleet\\lf-web-01\\lf-web-01.vdi"
+"SATA-1-0"="C:\\Program Files\\Oracle\\VirtualBox\\VBoxGuestAdditions.iso"
+nic1="nat"
+>>> VBoxManage getextradata lf-web-01 enumerate
+Key: LocalFleet/Installed, Value: false
+Key: LocalFleet/Managed, Value: true
+Key: LocalFleet/SshPort, Value: 2222
+Key: LocalFleet/State, Value: ready
+
+

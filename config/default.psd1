@@ -3,7 +3,7 @@
 @{
     Name     = 'lf-web-01'
     Cpus     = 2
-    MemoryMB = 2048
+    MemoryMB = 1536
     DiskGB   = 20
     IsoPath  = 'C:\ISO\ubuntu-24.04.5-live-server-amd64.iso'
 }
